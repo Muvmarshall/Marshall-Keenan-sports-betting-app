@@ -1,0 +1,22 @@
+# Local Postgres for Project Parlay. start.sh / start.ps1 bring this up
+# automatically when Docker is installed and no database is already running.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: parlay-db
+    environment:
+      POSTGRES_USER: parlay
+      POSTGRES_PASSWORD: parlay
+      POSTGRES_DB: parlay
+    ports:
+      - "5432:5432"
+    volumes:
+      - parlay-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U parlay -d parlay"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  parlay-db-data:

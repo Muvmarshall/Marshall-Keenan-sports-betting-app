@@ -20,6 +20,13 @@ honest expected value of every selection, and never promise a win.
 
 ## Setup
 
+**Quick start:** `./start.sh` (macOS/Linux) or `.\start.ps1` (Windows) does
+everything below in one step: installs dependencies, starts Postgres in Docker
+if none is running, migrates, seeds on first run, and launches both apps. See
+[`START-HERE.md`](START-HERE.md) for the non-technical version.
+
+Manual setup:
+
 Requires Node 20+, PostgreSQL 14+ (or Docker), npm workspaces.
 
 ```bash
